@@ -2,7 +2,6 @@ import gleam/dict
 import gleam/int
 import gleam/list
 import gleam/option.{type Option, None, Some}
-import gleam/order
 import gleam/pair
 import gleam/result
 import gleam/string
@@ -16,10 +15,10 @@ fn increment(v: Option(Int)) {
 }
 
 pub fn main() {
-  simplifile.read("src/input")
+  simplifile.read("src/input.txt")
   |> result.unwrap("")
+  |> string.drop_end(1)
   |> string.split("\n")
-  |> list.filter(fn(s){ s != "" })
   |> list.map(fn(s) { int.parse(s) |> result.unwrap(0) })
   |> list.fold(dict.new(), fn(acc, v) { dict.upsert(acc, v, increment) })
   |> dict.to_list
